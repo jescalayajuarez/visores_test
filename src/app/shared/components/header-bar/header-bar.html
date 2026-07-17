@@ -1,0 +1,60 @@
+<!-- ============================================================
+  header-bar.html
+  Barra superior común a todos los visores.
+  4 tarjetas: logo | título+planta | campaña+sync | reloj+fecha
+  Recuerda: DatePipe debe estar en imports: [] del componente.
+============================================================ -->
+<header class="flex items-stretch gap-3 bg-gray-100 p-2">
+  <!-- 1. Logo -->
+  <div class="flex items-center justify-center rounded-lg border border-blue-300 bg-white px-4">
+    <!-- Reemplaza por tu logo real: <img src="assets/logo-adr.png" class="h-10" alt="Don Ricardo"> -->
+    <span class="text-2xl font-black text-orange-500">ADR</span>
+  </div>
+
+  <!-- 2. Título del visor + planta -->
+  <div
+    class="flex flex-1 flex-col justify-center rounded-lg border border-blue-300 bg-white px-6 py-2"
+  >
+    <span class="text-lg font-bold uppercase tracking-wide text-blue-900">
+      Visor de Abastecimiento
+    </span>
+    <span class="text-sm text-gray-600">{{ planta() }}</span>
+  </div>
+
+  <!-- 3. Campaña + última sincronización -->
+  <div
+    class="flex flex-1 flex-col justify-center rounded-lg border border-blue-300 bg-white px-6 py-2"
+  >
+    <span class="text-lg font-bold text-blue-900">{{ campania() }}</span>
+    <span class="text-xs uppercase text-gray-500">
+      Actualizado a las {{ actualizadoA() | date: 'HH:mm:ss' }}
+    </span>
+  </div>
+
+  <!-- 4. Reloj vivo + fecha -->
+  <div class="flex items-center gap-3 rounded-lg border border-blue-300 bg-white px-5 py-2">
+    <!-- Ícono calendario (SVG inline, sin dependencias) -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-8 w-8 text-blue-900"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M6.75 3v2.25M17.25 3v2.25M3.75 7.5h16.5M4.5 5.25h15a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75h-15a.75.75 0 01-.75-.75V6a.75.75 0 01.75-.75z"
+      />
+    </svg>
+    <div class="flex flex-col text-right">
+      <span class="text-xl font-bold tabular-nums text-blue-900">
+        {{ horaActual() | date: 'HH:mm:ss' }}
+      </span>
+      <span class="text-xs text-gray-500">
+        {{ horaActual() | date: 'dd/MM/yyyy' }}
+      </span>
+    </div>
+  </div>
+</header>

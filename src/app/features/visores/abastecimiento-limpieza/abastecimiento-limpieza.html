@@ -1,0 +1,12 @@
+<app-header-bar
+  [planta]="data.planta"
+  [campania]="data.campania"
+  [actualizadoA]="data.fechaActualizacion"
+/>
+
+<div class="mt-4 grid grid-cols-4 gap-4 px-4">
+  <app-kpi-card titulo="Pallets Recepcionados" [valor]="data.kpis.palletsRecepcionados" />
+  <app-kpi-card titulo="Pallets Abastecidos" [valor]="data.kpis.palletsAbastecidos" />
+  <app-kpi-card titulo="Jabas Recepcionadas" [valor]="data.kpis.jabasRecepcionadas" />
+  <app-kpi-card titulo="Pallets Críticos" [valor]="data.kpis.palletsCriticos" />
+</div>

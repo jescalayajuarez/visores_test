@@ -8,8 +8,14 @@
 
 # Node
 /node_modules
-npm-debug.log
-yarn-error.log
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
 
 # IDEs and editors
 .idea/
@@ -42,3 +48,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+desktop.ini
+*.swp
+*.swo
